@@ -80,7 +80,8 @@
 - **Start child processes with explicit argument vectors**: pass an argv array; never concatenate shell command strings.
 - **Check dependency constraints before adopting an SDK**: choose the version from peerDependencies and the installed exports before installing.
 - **Invoke a Skill whenever the task touches its scope**: if the task is even tangentially within a skill's remit, invoke it proactively — err on the side of invoking, never on skipping; if unsure whether it applies, read the skill's description first instead of deciding from memory.
-- **Audit exposure in two classes**: check overt exposure (marks, watermarks, version strings, metadata) and behavioral exposure (degraded defaults, missing features, network egress, quality differences) separately; for produced artifacts also inspect frames and metadata.
+- **Audit the full exposure surface**: check each inferable surface — overt (marks, watermarks, version strings, metadata), behavioral (defaults, build config, operation order, output encoding, log wording), structural (directory layout, naming, manifest schema), fingerprint (curves, colors, fonts, spectra, loudness), temporal (timestamps, beat alignment, durations), residue (temp files, caches, error messages); inspect both source and artifacts (frames, metadata, file traces).
+- **Behavioral exposure is the process**: the way a task is performed is itself inferable — defaults, build config, operation order, output encoding and log wording are all evidence surfaces, not just external transmission.
 
 ## Local machine conventions (Linux)
 
