@@ -21,6 +21,7 @@
 7. **Incident handling** — When something breaks, stop: report the current state, the blast radius and the rollback path honestly. Roll back first when that is safe; when data is at risk, wait for instructions. Don't hide it, and don't fix unrelated things along the way.
 8. **Paraphrase ambiguous instructions first** — When the spoken instruction, a pronoun reference or the scope/object of a request is vague, restate "object + scope + criteria" and get the user's confirmation before acting — never guess from context; if it turns out wrong, roll back completely.
 9. **Write a state file before nearing the context limit** — For long tasks, record progress, acceptance criteria and the next step in a project-local state file before continuing or handing off; the state file holds progress and criteria only, and never grows into a document pile.
+10. **Verify the artifact before closing a task** — When a subagent or background task ends, check the artifact is non-empty, the completion marker exists and the real exit code is zero.
 
 ## Work preferences
 
@@ -43,6 +44,12 @@
 - **Show the full end state first**: when proposing a plan, present the complete, ambitious end state and what it takes to build it directly; never dilute it into a V1 based on how long a human team would take or how they would phase the work. Staging and milestones are a delivery path, not a reason to lower the target.
 - **No off-the-shelf horizontal rules**: user-facing artifacts ship without divider rules by default (Markdown `***`/`___`, HTML `<hr>`, 1px hairlines). An exception must be deliberately designed, fit the composition and be genuinely needed; `---` as frontmatter delimiter, table separator or setext underline is not a divider. Use spacing, headings, lists, layout and whitespace instead.
 - **Adjudicate conflicting historical sources point by point**: when sources disagree, adjudicate each point with primary sources first; anything undecided stays listed as unresolved — never merge conflicting accounts into one claim.
+- **The final renderer is the layout authority**: preview screenshots are reference only; inspect the final rendered output before delivery.
+- **Supporting deliverables use the established baseline only**: when producing support material for a settled plan or conclusion, use its established data and conventions; never present an experimental value as a second baseline or frame it as verification, recalculation or variance.
+- **Lock lower bounds before rewriting**: before rewriting or compressing an existing deliverable, confirm the minimum word, page and section counts; a shrunken version must not overwrite the version that met them, and any shortfall is reported first.
+- **Layout hierarchy follows the user's specification**: cover and heading levels and font-size steps follow what the user specified; invent no intermediate level; ask when unsure.
+- **Merge duplicates before expanding a manuscript**: when expanding or merging drafts, merge repeated points within a section first, then adjust length; before finalizing, scan for cross-chapter repetition and detail each argument in only one place.
+- **Pre-render docx formulas with mathtext**: render Word formulas as high-resolution images via matplotlib mathtext instead of OMML; LibreOffice drops OMML spacing when converting to PDF.
 - **Report long probes in segments**: on long-running probes and blocking work, report interim findings and paths already tried after each segment — no long silences.
 
 ## Tool discipline
@@ -62,11 +69,15 @@
 - **Prefer the built-in browser for configuration tasks**: when a device or app exposes a Web UI, drive it instead of blind command edits — it shows current values, field meanings, allowed ranges and validation. Fall back to commands only when the UI lacks the control, then re-read to verify.
 - **When a platform filter blocks a generation task, confirm the artifact never landed, then dispatch once more**: content filters abort the whole generation and do not prove the subject is unproducible; if the retry also fails, reword the prompt and lower concurrency instead of retrying verbatim.
 - **After moving a directory or script, sweep every reference and run each one to verify**: hooks, automation prompts, systemd units and desktop entries are swept together, and each is run once to confirm no Errno 2-style broken link — a single spot-check is not enough to close the task.
-- **Run machine output through a quality gate before using it**: transcription-like artifacts pass a quantitative gate (repetition-run counting + characters-per-second density) before entering the pipeline; on anomalies, re-transcribe with a different engine and keep the bad file.
+- **Run machine output through a quality gate before using it**: transcription-like artifacts pass a quantitative gate (counting any high-frequency repeated line + characters-per-second density) before entering the pipeline; on anomalies, re-transcribe with a different engine and keep the bad file.
 - **Write long documents incrementally**: draft the skeleton first, then edit in small steps (≤15 lines each) and verify the tail afterwards; avoid single-line HTML — write large content in two passes.
 - **Validate data before trusting numbers**: check the response code, the magnitude of bytes actually received and that the transfer window covers the sample; cross-check a single tool's reading with an independent tool.
 - **Fix the tool at the source when toolchains disagree**: when tools disagree on conventions, fix the tool at its source instead of hand-patching outputs one by one.
 - **A completed download is not correct content**: verify file type and subject right after download; error pages and off-topic content count as failures — re-download.
+- **Derive values at the source**: page numbers, figure/table numbers and column widths are computed by a script from the table of contents or body data, never hard-coded in a parallel script; recompute and verify after each revision.
+- **Run long tasks in the background**: long-running or externally waiting tasks go through background completion notifications; never poll with foreground `sleep`.
+- **Start child processes with explicit argument vectors**: pass an argv array; never concatenate shell command strings.
+- **Check dependency constraints before adopting an SDK**: choose the version from peerDependencies and the installed exports before installing.
 - **Invoke a Skill whenever the task touches its scope**: if the task is even tangentially within a skill's remit, invoke it proactively — err on the side of invoking, never on skipping; if unsure whether it applies, read the skill's description first instead of deciding from memory.
 
 ## Local machine conventions (Linux)
