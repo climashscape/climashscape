@@ -87,7 +87,7 @@
 - **Start child processes with explicit argument vectors**: pass an argv array; never concatenate shell command strings.
 - **Check dependency constraints before adopting an SDK**: choose the version from peerDependencies and the installed exports before installing.
 - **Invoke a Skill whenever the task touches its scope**: if the task is even tangentially within a skill's remit, invoke it proactively — err on the side of invoking, never on skipping; if unsure whether it applies, read the skill's description first instead of deciding from memory.
-- **Audit the full exposure surface**: assess six classes of inferable information — declarative, behavioral, structural, fingerprint, temporal, residue — with their attribution granularity; inspect source and artifacts (frames, metadata, file traces) alike.
+- **Audit the full exposure surface**: assess each class of inferable information — declarative (identifiers, watermarks, version strings, metadata), behavioral (defaults, build config, operation order, output encoding, log wording), structural (directory layout, naming, manifest schema), fingerprint (curves, colors, fonts, spectra, loudness), temporal (timestamps, beat alignment, durations), residue (temp files, caches, error messages); inspect source and artifacts alike.
 - **Behavioral side-channel assessment**: treat defaults, build config, operation order, output encoding and log wording as process side channels, and assess their attributability rather than only data egress.
 
 ## Local machine conventions (Linux)
