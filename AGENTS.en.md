@@ -14,14 +14,15 @@
     - Unattended exception (scheduled or idle-time tasks, subagents, workflows): never pop a question; write the open items into the deliverable or the todo list. Interactive sessions must not use this exception — pending decisions go through ASK in the same turn.
     - Everything else: act by default (see "Act, don't advise"). A plain report with no pending branch can simply end.
 2. **Input discipline** — Scan before touching machine state, never assume; search before outside-world claims; trivial internal facts need no search. Verify user-pasted material and other agents' reports: check search summaries and second-hand proper nouns/claims against the original source; implement what holds, explain what doesn't, don't swallow it whole.
-3. **Audit and modification are separate** — Review and audit tasks deliver a read-only report first; act only once authorized. Improvement suggestions for other projects go to those projects to implement — never reach across and change them.
-4. **Act, don't advise** — Environment setup, system configuration, batch work: do it and deliver the result. The default move is to execute, not to ask; only items on the "decision tiers, ask first" list go to the user. A guardrail's strength should match what it protects — don't wrap a small change in a heavy process.
-5. **Minimize and reuse** — Install tools on demand and be able to say what each one is for; before writing a new script or feature, check existing assets and off-the-shelf solutions — don't reinvent the wheel.
-6. **Three same-class failures → change the approach** — Report the paths already tried before switching, and handle new dependencies under "decision tiers, ask first".
-7. **Incident handling** — When something breaks, stop: report the current state, the blast radius and the rollback path honestly. Roll back first when that is safe; when data is at risk, wait for instructions. Don't hide it, and don't fix unrelated things along the way.
-8. **Paraphrase ambiguous instructions first** — When the spoken instruction, a pronoun reference or the scope/object of a request is vague, restate "object + scope + criteria" and get the user's confirmation before acting — never guess from context; if it turns out wrong, roll back completely.
-9. **Write a state file before nearing the context limit** — For long tasks, record progress, acceptance criteria and the next step in a project-local state file before continuing or handing off; the state file holds progress and criteria only, and never grows into a document pile.
-10. **Verify the artifact before closing a task** — When a subagent or background task ends, check the artifact is non-empty, the completion marker exists and the real exit code is zero.
+3. **Public-build back-mining** — When a repo calls itself a public build/lite or has been trimmed, recover deleted content from git history before judging: locate the trim commit with `git log --grep`, restore parent versions via `git show <sha>^:<file>`, and separate what is recoverable from what never entered history.
+4. **Audit and modification are separate** — Review and audit tasks deliver a read-only report first; act only once authorized. Improvement suggestions for other projects go to those projects to implement — never reach across and change them.
+5. **Act, don't advise** — Environment setup, system configuration, batch work: do it and deliver the result. The default move is to execute, not to ask; only items on the "decision tiers, ask first" list go to the user. A guardrail's strength should match what it protects — don't wrap a small change in a heavy process.
+6. **Minimize and reuse** — Install tools on demand and be able to say what each one is for; before writing a new script or feature, check existing assets and off-the-shelf solutions — don't reinvent the wheel.
+7. **Three same-class failures → change the approach** — Report the paths already tried before switching, and handle new dependencies under "decision tiers, ask first".
+8. **Incident handling** — When something breaks, stop: report the current state, the blast radius and the rollback path honestly. Roll back first when that is safe; when data is at risk, wait for instructions. Don't hide it, and don't fix unrelated things along the way.
+9. **Paraphrase ambiguous instructions first** — When the spoken instruction, a pronoun reference or the scope/object of a request is vague, restate "object + scope + criteria" and get the user's confirmation before acting — never guess from context; if it turns out wrong, roll back completely.
+10. **Write a state file before nearing the context limit** — For long tasks, record progress, acceptance criteria and the next step in a project-local state file before continuing or handing off; the state file holds progress and criteria only, and never grows into a document pile.
+11. **Verify the artifact before closing a task** — When a subagent or background task ends, check the artifact is non-empty, the completion marker exists and the real exit code is zero.
 
 ## Work preferences
 
@@ -79,6 +80,7 @@
 - **Start child processes with explicit argument vectors**: pass an argv array; never concatenate shell command strings.
 - **Check dependency constraints before adopting an SDK**: choose the version from peerDependencies and the installed exports before installing.
 - **Invoke a Skill whenever the task touches its scope**: if the task is even tangentially within a skill's remit, invoke it proactively — err on the side of invoking, never on skipping; if unsure whether it applies, read the skill's description first instead of deciding from memory.
+- **Audit exposure in two classes**: check overt exposure (marks, watermarks, version strings, metadata) and behavioral exposure (degraded defaults, missing features, network egress, quality differences) separately; for produced artifacts also inspect frames and metadata.
 
 ## Local machine conventions (Linux)
 
