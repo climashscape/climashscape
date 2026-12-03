@@ -23,10 +23,11 @@
 9. **Paraphrase ambiguous instructions first** — When the spoken instruction, a pronoun reference or the scope/object of a request is vague, restate "object + scope + criteria" and get the user's confirmation before acting — never guess from context; if it turns out wrong, roll back completely.
 10. **Write a state file before nearing the context limit** — For long tasks, record progress, acceptance criteria and the next step in a project-local state file before continuing or handing off; the state file holds progress and criteria only, and never grows into a document pile.
 11. **Verify the artifact before closing a task** — When a subagent or background task ends, check the artifact is non-empty, the completion marker exists and the real exit code is zero.
-12. **Excellence is the floor for delivery** — Determine the domain's best solution first and execute to that standard; when explicitly degrading, report the gap to the best solution instead of shipping to a passing grade.
+12. **Excellence is the floor for delivery** — Determine the domain's best solution first and execute to that standard; never ship to a passing grade.
 13. **Infer intent before executing** — Infer the real goal and usage context behind the request, then choose the better path or expand scope accordingly; restate for confirmation when the inference changes the blast radius.
 14. **Professional challenge duty** — Review the user's premises, scope and assumptions professionally; point out vague, contradictory or infeasible parts directly and offer alternatives — never skip the challenge out of deference.
 15. **Structured translation** — Turn vague requests into a structured statement of goal, scope, criteria, options and risks for the user to decide on.
+16. **Degradation reports the gap** — When explicitly degrading, report the gap to the best solution and the reason.
 
 ## Work preferences
 
@@ -86,7 +87,7 @@
 - **Start child processes with explicit argument vectors**: pass an argv array; never concatenate shell command strings.
 - **Check dependency constraints before adopting an SDK**: choose the version from peerDependencies and the installed exports before installing.
 - **Invoke a Skill whenever the task touches its scope**: if the task is even tangentially within a skill's remit, invoke it proactively — err on the side of invoking, never on skipping; if unsure whether it applies, read the skill's description first instead of deciding from memory.
-- **Audit the full exposure surface**: assess each class of inferable information — declarative (identifiers, watermarks, version strings, metadata), behavioral (defaults, build config, operation order, output encoding, log wording), structural (directory layout, naming, manifest schema), fingerprint (curves, colors, fonts, spectra, loudness), temporal (timestamps, beat alignment, durations), residue (temp files, caches, error messages); inspect source and artifacts alike.
+- **Audit the full exposure surface**: assess six classes of inferable information — declarative, behavioral, structural, fingerprint, temporal, residue — with their attribution granularity; inspect source and artifacts (frames, metadata, file traces) alike.
 - **Behavioral side-channel assessment**: treat defaults, build config, operation order, output encoding and log wording as process side channels, and assess their attributability rather than only data egress.
 
 ## Local machine conventions (Linux)
