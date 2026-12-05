@@ -53,7 +53,7 @@
 **工具纪律**
 
 - **写入与读取**：写入走 Write/Edit；Bash 只读不写；编辑既有文件前先 Read。
-- **仓库与版本**：自建件建仓；下载件适配开分支；上游升级先换 `upstream`；分支配名。
+- **仓库与版本**：自建件建仓；适配即自建；分支配名。
 - **故障与数据**：退避重试、只读查询、第三方旁路、定期对账、写入异常停手、配置键稳定、删除标记先验差集。
 - **浏览器与平台**：配置优先内置浏览器；平台拦截先核产物再重派；迁移后全量扫改引用。
 - **质量闸**：转写质量闸（任意高频重复行）；长文整写后验尾；数值先验有效；工具链修源头；下载落地即验；Skill 沾边就调。
@@ -183,6 +183,10 @@ Other takes on the same problem, if you want something different:
 - [agentsmd/agents.md](https://github.com/agentsmd/agents.md) — the open AGENTS.md format this file follows.
 - [steipete/agent-rules](https://github.com/steipete/agent-rules) — a much larger personal ruleset.
 - [ciembor/agent-rules-books](https://github.com/ciembor/agent-rules-books) — rules distilled from classic engineering books.
+
+### Scenario rules
+
+Eighteen rules that only apply in a specific scenario moved out of AGENTS.md on 2026-12-05 and are kept unchanged in [scenario-rules.md](scenario-rules.md) (English: [scenario-rules.en.md](scenario-rules.en.md)): diagram and layout choices, drafting and rewriting, the jev, Clash, flatpak and X diagnostics stack, and gate exception handling.
 
 ### License
 
