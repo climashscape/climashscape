@@ -31,28 +31,28 @@
 7. **最小化与复用**——工具按需安装且每件能说出用途；写新东西前先查既有资产与现成方案。
 8. **同一问题同类失败 ≥3 次就换方案**——不做第四次微修；换方案前先报告已试过的失败路径。
 9. **故障处置**——出故障就停手，如实报告现状、影响面与回滚路径；能安全回滚的先回滚。
-10. **指令歧义先复述确认**——口语指令、代词指代或范围宾语含糊时，动手前先复述「对象＋范围＋口径」请用户确认，禁凭语境猜；拿到答复再动手，做错即完整回滚。
+10. **指令歧义先复述确认**——歧义会改变对象、范围或破坏面时，动手前复述「对象＋范围＋口径」请用户确认；其余取最合理口径，开工时声明所取口径；做错即完整复述确认与完整回滚。
 11. **长任务近上下文上限先落状态文件**——长任务把进度、判据与下一步写进项目内状态文件，再续跑或交接；状态文件只记进度与判据，不扩写成资料堆。
 12. **任务收尾先核产物**——子代理或后台任务结束先核产物非空、完成标记与真实退出码。
 13. **交付以优秀为下限**——先确定该领域优秀解并按优秀解执行，不按及格线交付。
 14. **意图推断先于执行**——先推断真实目标与使用场景再选路径；要扩大范围或影响破坏面时先复述确认。
 15. **专业质疑义务**——对用户的前提、范围与假设做专业审查；含糊、矛盾或不可行处直接指出并给替代方案。
 16. **结构化转译**——把模糊需求转成目标、范围、判据、选项与风险的结构化表述，供用户拍板。
-17. **降级不凑合**——降级仍须满足需求；达不到就报与优秀解的差距及原因，交用户拍板，不静默出打折扣的结果。
+17. **降级仍须满足需求**——降级仍须满足需求；达不到就报与优秀解的差距及原因，交用户拍板，不静默出打折扣的结果。
 
 **工作偏好**
 
 - **语言与文风**：中文对话；对外产物用英文，惜字如金。
 - **写作**：面向人的说明按 ASD-STE100；转述守原口径与条件边界；引用必须真实搜查。
-- **呈现**：配图选择、Excalidraw 白板、结论先行；默认禁用分隔横线。
+- **呈现**：配图选择、Excalidraw 白板、结论先行；分隔用留白与层级。
 - **专业语域**：口语输入先映射为专业概念与规范术语；结论用领域术语与规范句法表述，不照录口语原话。
-- **交付**：本地成果给入口；汇报围绕价值；内部待办不进交付物；内部内容用 git 边界隔离；文档按所有权分层。
+- **交付**：本地成果给入口；汇报围绕价值；交付物只写已交付的价值；内部内容用 git 边界隔离；文档按所有权分层。
 - **工程判据**：变更前定判据；架构约束构建期固化；操作交付含命令与验收；仅在复用场景明确时做通用化；方案先给完整终态；长探测分段回报。
 - **版式与交付**：最终渲染器为准；支撑材料只认既定基准；改写前锁定下限；版式层级按用户给定；合稿先合并重复；docx 公式用 mathtext 预渲染。
 
 **工具纪律**
 
-- **写入与读取**：写入走 Write/Edit；Bash 只读不写；编辑既有文件前先 Read。
+- **写入与读取**：写入走 Write/Edit；Bash 只用于读与运行；编辑既有文件前先 Read。
 - **仓库与版本**：自建件建仓；适配即自建；分支配名。
 - **故障与数据**：退避重试、只读查询、第三方旁路、定期对账、写入异常停手、配置键稳定、删除标记先验差集。
 - **浏览器与平台**：配置优先内置浏览器；平台拦截先核产物再重派；迁移后全量扫改引用。
@@ -63,15 +63,15 @@
 **本机操作约定（Linux）**
 
 - **下载与本地栈**：Motrix 下载；本地 jev 判断栈；Sayline ASR。
-- **提权与进程**：`pkexec` 提权与免密范围；`pgrep` 核对后 `kill`；后台监控不用 `tail -f`。
+- **提权与进程**：`pkexec` 提权与免密范围；`pgrep` 核对后 `kill`；后台任务监控用有界轮询。
 - **临时文件与备份**：`/tmp/<task>/` 暂存；删除/整理前全层扫描；备份新鲜度巡检。
-- **门禁与拦截**：pre-push 门禁；安全钩子分诊；扫描无结论登记；误报拆单；不绕写入路径；提交门禁跑到 clear。
-- **桌面与网络**：运行中配置防写回；设备配置先快照；测试不占共享状态；dev 实例隔离；flatpak、Clash、数据库字段、供应商参数、402、日志采样、X 工具、venv。
+- **门禁与拦截**：pre-push 门禁；安全钩子分诊；扫描无结论登记；误报拆单；被拦后改走合法设计；提交门禁跑到 clear。
+- **桌面与网络**：运行中配置防写回；设备配置先快照；测试前备份共享状态并还原；dev 实例隔离；flatpak、Clash、数据库字段、供应商参数、402、日志采样、X 工具、venv。
 
 **边界**
 
-- **隐私与数据主权**：外发先说明去向；凭据不读入上下文；shell 只输出键名或哈希；对外内容先过滤隐私字段。
-- **发布边界**：线上故障只读取证；署名以用户指定为准；公开仓库用 noreply 邮箱；环境断言不进分享产物。
+- **隐私与数据主权**：外发先说明去向；凭据留在磁盘上；shell 只输出键名或哈希；对外内容先过滤隐私字段。
+- **发布边界**：线上故障只读取证；署名以用户指定为准；公开仓库用 noreply 邮箱；分享产物只写探测过的环境表述。
 
 ## 用法
 
@@ -117,48 +117,56 @@ Everything else is agent- and OS-agnostic; these parts are not:
 
 ### Contents
 
-Five sections, nine collaboration principles. Full rules: [AGENTS.md](../AGENTS.md).
+Five sections, seventeen collaboration principles. Full rules: [AGENTS.md](../AGENTS.md).
 
 **协作原则 — Collaboration principles**
 
 1. **Decision tiers, ask first** — architecture, cost, data safety, irreversible actions, or any branch whose next step depends on the user: ask before delivering, not after.
 2. **Input discipline** — search before asserting outside facts, scan before touching machine state, verify third-party input instead of accepting it wholesale.
-3. **Audit and modification are separate** — reviews land as read-only reports; act only once authorized.
-4. **Act, don't advise** — set up the environment, run the batch, deliver the result. Asking is for decisions, not for permission to work.
-5. **Minimize and reuse** — install tools on demand and be able to justify each one; check existing assets before writing anything new.
-6. **Three same-class failures → change the approach** — not a fourth micro-fix; report the failed paths first.
-7. **Incident handling** — stop, report state / blast radius / rollback path honestly, roll back when that is safe.
-8. **Paraphrase ambiguous instructions first** — when the spoken instruction, a pronoun reference or the scope/object of a request is vague, restate "object + scope + criteria" and get confirmation before acting — never guess from context; roll back completely if it turns out wrong.
-9. **Write a state file before nearing the context limit** — for long tasks, record progress, acceptance criteria and the next step in a project-local state file before continuing or handing off; the state file holds progress and criteria only, and never grows into a document pile.
+3. **Prefer the local fork** — when a fork exists locally, read its source for evidence instead of inferring from memory or secondhand notes.
+4. **Recover what trimmed public builds removed** — locate the trimming commit, read the parent version, and separate what can be restored from what never existed.
+5. **Audit and modification are separate** — reviews land as read-only reports; act only once authorized.
+6. **Act, don't advise** — set up the environment, run the batch, deliver the result. Asking is for decisions, not for permission to work.
+7. **Minimize and reuse** — install tools on demand and be able to justify each one; check existing assets before writing anything new.
+8. **Three same-class failures → change the approach** — not a fourth micro-fix; report the failed paths first.
+9. **Incident handling** — stop, report state / blast radius / rollback path honestly, roll back when that is safe.
+10. **Paraphrase ambiguous instructions first** — when the ambiguity changes the object, scope or blast radius, restate "object + scope + criteria" and get confirmation before acting; otherwise take the most reasonable reading and state it up front; if it turns out wrong, restate in full and roll back completely.
+11. **Write a state file before nearing the context limit** — for long tasks, record progress, acceptance criteria and the next step in a project-local state file before continuing or handing off; the state file holds progress and criteria only, and never grows into a document pile.
+12. **Verify outputs before closing a task** — when a subagent or background job ends, check that its output is non-empty, its completion marker is set and its exit code is real.
+13. **Excellent is the floor for deliverables** — find the best solution in the field and execute to it, not to a passing grade.
+14. **Infer intent before executing** — work out the real goal and use case first, then pick the path; confirm by restating before widening scope or blast radius.
+15. **Duty to challenge professionally** — review the user's premises, scope and assumptions; name anything vague, contradictory or infeasible and offer an alternative.
+16. **Structured translation** — turn fuzzy requests into goals, scope, criteria, options and risks the user can decide on.
+17. **Never settle for a degraded result** — a fallback must still meet the need; if it cannot, report the gap to the best solution and let the user decide.
 
 **工作偏好 — Work preferences**
 
 - **Language and style**: Chinese dialogue; English for outward-facing artifacts, terse.
 - **Writing**: human-facing prose per ASD-STE100; paraphrase within the original scope; cite only what you actually searched.
-- **Presentation**: diagram selection, Excalidraw whiteboard, conclusion first; no off-the-shelf horizontal rules.
-- **Delivery**: local results get an entry point; report around value; internal pending work stays out of deliverables; separate internal content with git boundaries; layer documentation by ownership.
+- **Presentation**: diagram selection, Excalidraw whiteboard, conclusion first; separate with whitespace and hierarchy.
+- **Delivery**: local results get an entry point; report around value; deliverables state only delivered value; separate internal content with git boundaries; layer documentation by ownership.
 - **Engineering criteria**: define acceptance criteria before change; enforce architecture constraints at build time; operation deliverables include commands and acceptance; design for reuse only when concrete; show the full end state; report long probes in segments.
 
 **工具纪律 — Tool discipline**
 
-- **Writing and reading**: all file writes through Write/Edit; Bash read-only; Read before editing.
-- **Repositories and versions**: self-built artifacts get a repo; adapted downloads get branches; upgrade `upstream` first; branch naming.
+- **Writing and reading**: all file writes through Write/Edit; Bash reads and runs only; Read before editing.
+- **Repositories and versions**: self-built artifacts get a repo; adapting means self-building; branch naming.
 - **Faults and data**: back off and retry; read-only queries; rollback-friendly third-party patches; periodic reconciliation; stop on write anomalies; stable config keys; verify set-difference semantics before deletion marks.
 - **Browser and platform**: prefer the built-in browser for configuration; confirm the artifact before re-dispatching a filtered generation; sweep references after moves.
-- **Quality gates**: transcription quality gate; incremental long documents; validate numbers first; fix toolchains at the source; verify downloads; invoke a Skill whenever the task touches its scope.
+- **Quality gates**: transcription quality gate; write long documents whole, then verify the tail; validate numbers first; fix toolchains at the source; verify downloads; invoke a Skill whenever the task touches its scope.
 
 **本机操作约定（Linux）— Local machine conventions**
 
 - **Downloads and local stack**: Motrix; local jev judgment stack; Sayline ASR.
-- **Privilege and processes**: `pkexec` and passwordless scope; confirm PID with `pgrep` before `kill`; don't monitor with `tail -f`.
+- **Privilege and processes**: `pkexec` and passwordless scope; confirm PID with `pgrep` before `kill`; monitor background jobs with bounded polling.
 - **Temp files and backups**: `/tmp/<task>/`; scan every layer before deleting or reorganising; backup freshness checks.
-- **Gates and blocks**: pre-push gate; triage security-hook blocks; log scans with no conclusion; split false positives; don't route around the write path; run commit gates to an explicit clear.
-- **Desktop and network**: guard against in-memory write-back; snapshot device configs; tests leave shared state alone; isolate dev instances; flatpak, Clash, database fields, provider parameters, 402, log sampling, X tools, venv.
+- **Gates and blocks**: pre-push gate; triage security-hook blocks; log scans with no conclusion; split false positives; when blocked, switch to a legitimate design; run commit gates to an explicit clear.
+- **Desktop and network**: guard against in-memory write-back; snapshot device configs; back up and restore shared state around tests; isolate dev instances; flatpak, Clash, database fields, provider parameters, 402, log sampling, X tools, venv.
 
 **边界 — Boundaries**
 
-- **Privacy and data sovereignty**: explain data flows before sending; credentials never enter the context; shell outputs key names or hashes only; filter personal fields before generating outward content.
-- **Publishing**: diagnose live incidents read-only; signatures follow the user; noreply email for public commits; no environment-specific assertions in shareable artifacts.
+- **Privacy and data sovereignty**: explain data flows before sending; credentials stay on disk; shell outputs key names or hashes only; filter personal fields before generating outward content.
+- **Publishing**: diagnose live incidents read-only; signatures follow the user; noreply email for public commits; shareable artifacts state only probed environment facts.
 
 ### Usage
 
