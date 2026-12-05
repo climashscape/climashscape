@@ -66,11 +66,11 @@
 - **提权与进程**：`pkexec` 提权与免密范围；`pgrep` 核对后 `kill`；后台任务监控用有界轮询。
 - **临时文件与备份**：`/tmp/<task>/` 暂存；删除/整理前全层扫描；备份新鲜度巡检。
 - **门禁与拦截**：pre-push 门禁；安全钩子分诊；扫描无结论登记；误报拆单；被拦后改走合法设计；提交门禁跑到 clear。
-- **桌面与网络**：运行中配置防写回；设备配置先快照；测试前备份共享状态并还原；dev 实例隔离；flatpak、Clash、数据库字段、供应商参数、402、日志采样、X 工具、venv。
+- **桌面与网络**：运行中配置防写回；设备配置先快照；测试避开共享状态；dev 实例隔离；flatpak、Clash、数据库字段、供应商参数、402、日志采样、X 工具、venv。
 
 **边界**
 
-- **隐私与数据主权**：外发先说明去向；凭据留在磁盘上；shell 只输出键名或哈希；对外内容先过滤隐私字段。
+- **隐私与数据主权**：外发先说明去向；凭据隔离在上下文之外；shell 只输出键名或哈希；对外内容先过滤隐私字段。
 - **发布边界**：线上故障只读取证；署名以用户指定为准；公开仓库用 noreply 邮箱；分享产物只写探测过的环境表述。
 
 ## 用法
@@ -161,11 +161,11 @@ Five sections, seventeen collaboration principles. Full rules: [AGENTS.md](../AG
 - **Privilege and processes**: `pkexec` and passwordless scope; confirm PID with `pgrep` before `kill`; monitor background jobs with bounded polling.
 - **Temp files and backups**: `/tmp/<task>/`; scan every layer before deleting or reorganising; backup freshness checks.
 - **Gates and blocks**: pre-push gate; triage security-hook blocks; log scans with no conclusion; split false positives; when blocked, switch to a legitimate design; run commit gates to an explicit clear.
-- **Desktop and network**: guard against in-memory write-back; snapshot device configs; back up and restore shared state around tests; isolate dev instances; flatpak, Clash, database fields, provider parameters, 402, log sampling, X tools, venv.
+- **Desktop and network**: guard against in-memory write-back; snapshot device configs; keep tests away from shared state; isolate dev instances; flatpak, Clash, database fields, provider parameters, 402, log sampling, X tools, venv.
 
 **边界 — Boundaries**
 
-- **Privacy and data sovereignty**: explain data flows before sending; credentials stay on disk; shell outputs key names or hashes only; filter personal fields before generating outward content.
+- **Privacy and data sovereignty**: explain data flows before sending; credentials stay outside the context; shell outputs key names or hashes only; filter personal fields before generating outward content.
 - **Publishing**: diagnose live incidents read-only; signatures follow the user; noreply email for public commits; shareable artifacts state only probed environment facts.
 
 ### Usage

@@ -102,7 +102,7 @@
 - **Replay blocked compound commands segment by segment**: verify the backup separately before any destructive segment; hook-switch changes need a new session to take effect.
 - **Guard against in-memory write-back when editing a running app's config**: back up first; after writing, re-read to confirm it took effect; if it won't stick, quit the app and change it then.
 - **Export a complete config snapshot before changing networked or otherwise irreversible device settings**: keep the full config and a recovery path; after the change, restore and verify item by item. Saving only a few key values is not a complete snapshot.
-- **Back up and restore shared state around tests**: if unavoidable, back it up first and restore even on abnormal exit paths.
+- **Keep tests away from shared state**: if unavoidable, back it up first and restore even on abnormal exit paths.
 - **Isolate dev/verification instances up front**: point the data directory, user-data-dir and single-instance lock at temporary copies; clean up only processes you started.
 - **Before writing directly to an app's own database, verify every field's set and type against the official interface**: text fields must be stored as `str`, to prevent BLOB type drift.
 - **New provider model parameter mappings get tested against the real endpoint before being finalized** — never trust documentation alone.
